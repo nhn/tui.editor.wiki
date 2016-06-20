@@ -31,12 +31,7 @@ tui-editor-contents.css는 기호에 맞게 수정하실수 있으며 에디터�
     $('#editSection').tuiEditor({
         initialEditType: 'markdown',
         previewStyle: 'vertical',
-        height: 300,
-        events: {
-            'load': function() {
-                console.log('handler');
-            }
-        }
+        height: 300
     });
 </script>
 </body>

@@ -26,7 +26,7 @@ $('#editSection').tuiEditor('off', 'focus');
     * `editor.off(".dooray")`: 모든 이벤트의 ".dooray"네임스페이스를 가진 핸들러제거
 * remove: 에디터를 제거합니다
 
-### Events
+## Events
 
 * change: 에디터의 컨텐츠가 변경되면 발생
 * changeMode: 에디터 모드가 변경되는 발생

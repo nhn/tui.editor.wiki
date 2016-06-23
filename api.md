@@ -1,10 +1,12 @@
 ## API
 
 ``` javascript
+editor.setValue('# Hello');
 editor.on('focus', handler);
 editor.off('focus');
 
 //Using jQuery plugin interface
+$('#editSection').tuiEditor('setValue', '# Hello');
 $('#editSection').tuiEditor('on', 'focus');
 $('#editSection').tuiEditor('off', 'focus');
 ```

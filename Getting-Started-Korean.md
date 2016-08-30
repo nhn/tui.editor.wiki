@@ -1,3 +1,8 @@
+## Install
+TUI Editor 소스파일 및 dependency를 올바르게 관리하려면 [Bower](https://bower.io/)를 통해 다운로드해야 합니다.
+
+참고 : [다운로드 및 설치](https://github.com/nhnent/tui.editor#downloadinstall)
+
 ## Set up
 
 에디터를 정상적으로 사용하기 위해서는 디펜던시를 가지고 있는 자바스크립트들과 css들도 같이 로드가 되어야합니다.

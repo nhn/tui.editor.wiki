@@ -1,3 +1,8 @@
+## Install
+To manage TUI Editor source files and dependencies up-to-date, you should download & install via [Bower](https://bower.io/).
+
+reference : [Download & Install](https://github.com/nhnent/tui.editor#downloadinstall)
+
 ## Set up
 
 You should load all JavaScript dependencies and CSS files in order to use TUI Editor.

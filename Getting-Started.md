@@ -93,6 +93,14 @@ var editor = tui.Editor.factory({
 * hooks: {object}
     * Register hook functions for bind Editor and your service.
     * addImageBlobHook : Upload image file to server with file blob. (Base64 encoded)
+* language: {string}, defualt: 'en_US'
+	* Locale code to select language data
+	* Pre-defined language set
+		* Korean('ko_KR')
+		* English('en_US')
+		* Chinese('zh_CH')
+		* Japanese('ja_JP')
+	* You can add or extend languages by interface(See API Part)
 
 ## Upload image to image server
 You can use `addImageBlobHook` with file blob for upload image file to image server.
@@ -120,7 +128,6 @@ $('#editSection').tuiEditor('setValue', '# Hello');
 $('#editSection').tuiEditor('on', 'focus');
 $('#editSection').tuiEditor('off', 'focus');
 ```
-
 * focus: set focus into Editor
 * hide: hide Editor from document
 * show: show Editor on document
@@ -133,10 +140,14 @@ $('#editSection').tuiEditor('off', 'focus');
 * on: bind event handler function to Editor's internal Events
     * You can bind event handlers like jQuery.on() way, so you can remove particular event handler. (ex. change.dooray)
 * off : remove event handler with namespace
-    * `editor.off("change")`: remove the "change" event's handlers
-    * `editor.off("change.dooray")`: remove the "change" event's handlers which has namespace "dooray"
+    * `editor.off("change")`: remove the "change" event handlers
+    * `editor.off("change.dooray")`: remove the "change" event handlers which has namespace "dooray"
     * `editor.off(".dooray")`: remove the event handler which has namespace ".dooray"
 * remove: remove Editor from document
+* i18n.setLang: Add language or Extend defined language
+	* `editor.i18n.setLang('en_US', {'Headings': 'Titles'})`
+	* `editor.i18n.setLang(['en', 'en_US'], {'Headings': 'Titles'})`
+	* You can find language set list and examples in [examples](https://github.com/nhnent/tui.editor/trekke/master/src/js/lans)
 
 ## Events
 
@@ -155,8 +166,6 @@ $('#editSection').tuiEditor('off', 'focus');
 ## Applying custom renderer
 
 You can extend `tui.Editor.markedRenderer` to get your own Markdown to HTML renderer rather use `marked`.
-
-``` javascript
 
 tui.Editor.markedRenderer.table = function() {
     // your codes here

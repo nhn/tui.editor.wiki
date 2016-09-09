@@ -61,7 +61,6 @@ tui-editor.contents.css는 wysiwyg에디터나 마크다운 Preview에서 보여
 ```
 
 제이쿼리 플러그인 스타일로 에디터를 생성 할 수 있지만 네임스페이스를 통해 직접 생성도 가능합니다.
-
 ``` javascript
 var editor = tui.Editor.factory({
     el: $('#editSection'),
@@ -93,11 +92,18 @@ var editor = tui.Editor.factory({
 * hooks: {object}
     * 에디터 내부와 서비스와 연동할때 필요한 훅 함수들을 등록합니다.
     * addImageBlobHook : 파일 blob을 이용해 이미지를 서버에 업로드합니다.(이미지 서버 연동 파트 확인)
+* language: {string}, defualt: 'en_US'
+	* 사용할 랭귀지셋을 선택합니다.
+	* 기본 지원 언어
+		* Korean('ko_KR')
+		* English('en_US')
+		* Chinese('zh_CH')
+		* Japanese('ja_JP')
+	* 인터페이스를 통해 랭귀지를 추가하거나 확장할 수 있습니다.(하단 API파트 참조)
 
 ## 이미지 서버 연동
 addImageBlobHook을 이용해서 이미지 파일을 blob으로 전달받아서 연동합니다.
 블롭을 통한 이미지 서버 연동은 [여기](https://developer.mozilla.org/en/docs/Using_files_from_web_applications)의 Handling the upload process for a file파트를 참조해주세요
-
 ``` javascript
     hooks: {
         'addImageBlobHook': function(blob, callback) {
@@ -108,7 +114,6 @@ addImageBlobHook을 이용해서 이미지 파일을 blob으로 전달받아서 
 ```
 
 ## API
-
 ``` javascript
 editor.setValue('# Hello');
 editor.on('focus', handler);
@@ -119,7 +124,6 @@ $('#editSection').tuiEditor('setValue', '# Hello');
 $('#editSection').tuiEditor('on', 'focus');
 $('#editSection').tuiEditor('off', 'focus');
 ```
-
 * focus: 에디터에 포커스를 줍니다.
 * hide: 에디터를 숨깁니다.
 * show: 에디터를 보입니다.
@@ -127,8 +131,8 @@ $('#editSection').tuiEditor('off', 'focus');
 * setValue: 에디터에 마크다운 컨텐트를 셋팅합니다.
 * changeMode: 에디터의 타입을 변경한다("wysiwyg", "markdown")
 * contentHeight: 에디터의 컨텐트 영역의 높이값을 인자로 넘겨 지정하거나 현재의 높이값을 반환합니다
-* moveCursorToEnd: 에디터 컨텐츠의 맨끝으로 스크롤및 커서이동한다.
-* moveCursorToStart: 에디터 컨텐츠의 맨 처음으로 스크롤및 커서이동한다.
+* moveCursorToEnd: 에디터 컨텐츠의 맨끝으로 스크롤및 커서 이동합니다.
+* moveCursorToStart: 에디터 컨텐츠의 맨 처음으로 스크롤및 커서 이동합니다.
 * on: 이벤트핸들러와 핸들러평션을 파라메터로 넘겨 에디터 내부이벤트를 바인드 할수있습니다.
     * jQuery의 이벤트 네임스페이스와 동일하게 적용할수 있어 추후 특정 이벤트핸들러만 삭제할수있습니다(ex. change.dooray)
 * off : 이벤트 핸들러를 제거합니다. 네임스페이스로 특정 이벤트 핸들러만 삭제할수있습니다
@@ -136,13 +140,17 @@ $('#editSection').tuiEditor('off', 'focus');
     * `editor.off("change.dooray")`: dooray라는 네임스페이스가 있는 change이벤트만 제거
     * `editor.off(".dooray")`: 모든 이벤트의 ".dooray"네임스페이스를 가진 핸들러제거
 * remove: 에디터를 제거합니다
+* i18n.setLang: 랭귀지를 추가하거나 기존 내용의 일부를 변경합니다.
+	* `editor.i18n.setLang('en_US', {'Headings': 'Titles'})`
+	* 랭귀지셋 목록은 [examples](https://github.com/nhnent/tui.editor/tree/master/src/js/langs)을 참고하세요
+
 
 ## Events
 
 * change: 에디터의 컨텐츠가 변경되면 발생
 * changeMode: 에디터 모드가 변경되는 발생
 * stateChange: 커서상의 위치에 해당하는 컨텐츠의 종류가 변경되면 발생(bold, italic)
-* keyMap: 에디터상에서 입력되는 키조합관련 이벤트를 발생한다.('SHIFT+CTRL+A' 이런식의 키입력 데이터를 얻을수 있다)
+* keyMap: 에디터상에서 입력되는 키조합관련 이벤트('SHIFT+CTRL+A' 이런식의 키입력 데이터를 얻을수 있습니다.)
 * removeEditor: 에디터의 remove 메소드가 실행될때 발생
 * click
 * keydown, keyup
@@ -154,8 +162,6 @@ $('#editSection').tuiEditor('off', 'focus');
 ## 커스텀 렌더러의 적용
 
 marked를 확장해 HTML을 렌더링을 다르게 하고 싶다면 tui.Editor.markedRenderer를 이용해서 확장하세요.
-
-``` javascript
 
 tui.Editor.markedRenderer.table = function() {
     // your codes here

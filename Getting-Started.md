@@ -165,10 +165,28 @@ $('#editSection').tuiEditor('off', 'focus');
 
 ## Applying custom renderer
 
-You can extend `tui.Editor.markedRenderer` to get your own Markdown to HTML renderer rather use `marked`.
-
 tui.Editor.markedRenderer.table = function() {
     // your codes here
 }
 
+
+You can extends `tui.Editor.markdownItRenderer`to render HTML different way from default markdown-it editor.
+
+1. To replace or append, prepend new rule by use `tui.Editor.markdownItRenderer.ruler`\`s methods.
+    - [See more : markdown-it ruler](https://markdown-it.github.io/markdown-it/#Ruler)
+2. To add your plugin, you can pass your plugin to `tui.Editor.markdownItRenderer.use()` parameter.
+
+ex) 
+``` js
+const table = function(state, startLine, endLine, silent) {
+    // your renderer codes here
+};
+
+const taskList = function(markdownit) {
+    // your plugin codes here
+};
+
+tui.Editor.markdownItRenderer.ruler.at('table', table, [......]);  //replace rule which has name property of 'table'
+
+tui.Editor.markdownItRenderer.use(taskList); 
 ```

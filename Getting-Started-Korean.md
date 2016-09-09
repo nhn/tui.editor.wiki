@@ -167,11 +167,18 @@ Markdown-it의 기본 HTML 렌더링과 다르게 렌더링 하고 싶다면, �
 1. `tui.Editor.markdownItRenderer.ruler`의 property를 이용해서 rendering rule을 바꾸거나 전, 후 처리로 등록할 수 있습니다.
     - [참고 : markdown-it.ruler](https://markdown-it.github.io/markdown-it/#Ruler)
 2. `tui.Editor.markdownItRenderer.use()`에 만든 인자를 넘겨서 사용자 plugin을 추가할 수 있습니다.
-```
-const table = function() {
-    // your codes here
-}
 
-tui.Editor.markdownItRenderer.use(table)
+``` js
+const table = function(state, startLine, endLine, silent) {
+    // your renderer codes here
+};
 
+const taskList = function(markdownit) {
+    // your plugin codes here
+};
+
+tui.Editor.markdownItRenderer.ruler.at('table', table, [......]);  //replace rule which has name property of 'table'
+
+tui.Editor.markdownItRenderer.use(taskList); 
 ```
+

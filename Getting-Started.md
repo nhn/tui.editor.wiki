@@ -11,7 +11,7 @@ javascript files
 
 - jquery/dist/jquery.js
 - tui-code-snippet/code-snippet.js
-- marked/lib/marked.js
+- markdown-it/dist/markdown-it.js
 - toMark/dist/toMark.js
 - codemirror/lib/codemirror.js
 - highlightjs/highlight.pack.js
@@ -36,7 +36,7 @@ You can customize editor content's displaying style through modifying `tui-edito
     <title>DEMO</title>
     <script src="bower_components/jquery/dist/jquery.js"></script>
     <script src="bower_components/tui-code-snippet/code-snippet.js"></script>
-    <script src="bower_components/marked/lib/marked.js"></script>
+    <script src="bower_components/markdown-it/dist/markdown-it.js"></script>
     <script src="bower_components/toMark/dist/toMark.js"></script>
     <script src="bower_components/codemirror/lib/codemirror.js"></script>
     <script src="bower_components/highlightjs/highlight.pack.js"></script>

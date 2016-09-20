@@ -99,6 +99,7 @@ var editor = tui.Editor.factory({
 		* English('en_US')
 		* Chinese('zh_CH')
 		* Japanese('ja_JP')
+                * Nederlands('nl_NL')
 	* 인터페이스를 통해 랭귀지를 추가하거나 확장할 수 있습니다.(하단 API파트 참조)
 
 ## 이미지 서버 연동

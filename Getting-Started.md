@@ -100,6 +100,7 @@ var editor = tui.Editor.factory({
 		* English('en_US')
 		* Chinese('zh_CH')
 		* Japanese('ja_JP')
+                * Nederlands('nl_NL')
 	* You can add or extend languages by interface(See API Part)
 
 ## Upload image to image server

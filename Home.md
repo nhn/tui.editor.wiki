@@ -9,4 +9,4 @@
 * [How to enable CodeMirror addon in Markdown editor(korean)](https://github.com/nhnent/tui.editor/wiki/How-to-enable-CodeMirror-addon-in-Markdown-editor-Korean)
 
 ## API
-* [API](https://nhnent.github.io/tui.editor/api)
+* [API](https://nhnent.github.io/tui.editor/api/latest)

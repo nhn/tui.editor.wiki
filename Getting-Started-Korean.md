@@ -63,7 +63,7 @@ tui-editor.contents.css는 wysiwyg에디터나 마크다운 Preview에서 보여
 제이쿼리 플러그인 스타일로 에디터를 생성 할 수 있지만 네임스페이스를 통해 직접 생성도 가능합니다.
 ``` javascript
 var editor = tui.Editor.factory({
-    el: $('#editSection'),
+    el: document.getElementById('editSection'),
     initialEditType: 'markdown',
     previewStyle: 'vertical',
     height: 300

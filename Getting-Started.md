@@ -64,7 +64,7 @@ Create TUI Editor instance with jQuery plugin style way or call tui.Editor.facto
 
 ``` javascript
 var editor = tui.Editor.factory({
-    el: $('#editSection'),
+    el: document.getElementById('editSection'),
     initialEditType: 'markdown',
     previewStyle: 'vertical',
     height: 300

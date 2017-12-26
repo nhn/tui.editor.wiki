@@ -63,6 +63,27 @@ $('#editSection').tuiEditor({
 Find out more options [here](https://nhnent.github.io/tui.editor/api/latest/ToastUIEditor.html#ToastUIEditor)
 
 ### Viewer
-**Beware** ToastUI Editor respects *CommonMark* and *GFM*. So **you may not need a viewer** if you don't use extensions. Please consider to use [markdownit](https://github.com/markdown-it/markdown-it) as a viewer.
+ToastUI Editor provides a viewer in case you want to show *markdown* content without loading the editor. The viewer has much lighter than the editor.
 
-Check out [here](https://github.com/nhnent/tui.editor/blob/production/demo/demo-plantuml-viewOnly.html) to learn about ToastUI Editor Viewer if you want extensions.
+```javascript
+var editor = new tui.Editor({
+    el: document.querySelector('#viewerSection'),
+    height: '500px',
+    initialValue: '# content to be rendered'
+});
+...
+```
+
+Be careful not to load both the editor and the viewer. Since the editor already includes the viewer function, you can initialize editor calling [Editor.factory()]() with `viewer` option `true` value to make the editor a viewer. You can also call [getHTML()]() to get rendered HTML.
+
+```javascript
+var editor = tui.Editor.factory({
+    el: document.querySelector('#viewerSection'),
+    viewer: true,
+    height: '500px',
+    initialValue: '# content to be rendered'
+});
+...
+```
+
+ToastUI Editor respects *CommonMark* and *GFM*. So any *markdown* renderer including [markdownit](https://github.com/markdown-it/markdown-it) can handle the content ToastUI Editor made. You can use any of those renderer beside ToastUI Editor Viewer if you want.

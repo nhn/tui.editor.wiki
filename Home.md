@@ -4,7 +4,8 @@
 ## Getting Started
 * [Getting Started](https://github.com/nhnent/tui.editor/wiki/Getting-Started)
 * [Getting Started(Korean)](https://github.com/nhnent/tui.editor/wiki/Getting-Started-Korean)
-* [Bower Usage](https://github.com/nhnent/tui.editor/wiki/Bower-Usage)
+* [Getting Started with Bower(or with downloaded zip files)](https://github.com/nhnent/tui.editor/wiki/Getting-started-with-bower)
+
 ## Advanced
 * [How to enable CodeMirror addon in Markdown editor(korean)](https://github.com/nhnent/tui.editor/wiki/How-to-enable-CodeMirror-addon-in-Markdown-editor-Korean)
 

@@ -83,7 +83,7 @@ var editor = tui.Editor.factory({
     * 'auto'인 경우 컨텐츠에 따라서 에디터가 늘어납니다.
 * events: {object}
     * 에디터에서 발생하는 이벤트에 리스너를 바인드 합니다.
-    * 이벤트 관련정보는 이벤트 파트 확인
+    * 이벤트 관련정보는 [이벤트 파트](#events) 확인
 * exts: [string]
     * 사용할 익스텐션들을 배열로 지정합니다.
     * built-in extensions
@@ -91,6 +91,7 @@ var editor = tui.Editor.factory({
         * colorSyntax: 컬러를 사용할수 있게합니다.
 * hooks: {object}
     * 에디터 내부와 서비스와 연동할때 필요한 훅 함수들을 등록합니다.
+    * previewBeforeHook: 미리 보기를 표시하기 전에 후크 URL에 미리 보기를 제출합니다.
     * addImageBlobHook : 파일 blob을 이용해 이미지를 서버에 업로드합니다.(이미지 서버 연동 파트 확인)
 * language: {string}, defualt: 'en_US'
 	* 사용할 랭귀지셋을 선택합니다.

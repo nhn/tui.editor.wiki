@@ -35,7 +35,7 @@ tui-editor.contents.css는 wysiwyg에디터나 마크다운 Preview에서 보여
     <meta charset="UTF-8">
     <title>DEMO</title>
     <script src="bower_components/jquery/dist/jquery.js"></script>
-    <script src="bower_components/tui-code-snippet/dist/code-snippet.js"></script>
+    <script src="bower_components/tui-code-snippet/dist/tui-code-snippet.js"></script>
     <script src="bower_components/markdown-it/dist/markdown-it.js"></script>
     <script src="bower_components/to-mark/dist/to-mark.js"></script>
     <script src="bower_components/codemirror/lib/codemirror.js"></script>

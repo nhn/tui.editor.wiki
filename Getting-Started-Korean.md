@@ -179,8 +179,8 @@ const taskList = function(markdownit) {
     // your plugin codes here
 };
 
-tui.Editor.markdownItRenderer.ruler.at('table', table, [......]);  //replace rule which has name property of 'table'
+tui.Editor.markdownitHighlight.ruler.at('table', table, [......]);  //replace rule which has name property of 'table'
 
-tui.Editor.markdownItRenderer.use(taskList); 
+tui.Editor.markdownitHighlight.use(taskList); 
 ```
 
